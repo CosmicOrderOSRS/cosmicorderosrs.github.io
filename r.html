@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clan Ranks &amp; Join Guide | Cosmic Order OSRS</title>
+
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="Clan Ranks &amp; Join Guide | Cosmic Order OSRS">
+    <meta name="description" content="Official Cosmic Order OSRS clan rank hierarchy, Friends Chat mapping, permissions, and how to join FC CosmicOrder on World 362.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cosmicorderosrs.github.io/ranks.html">
+
+    <!-- Open Graph / Discord Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cosmicorderosrs.github.io/ranks.html">
+    <meta property="og:title" content="Clan Ranks &amp; Join Guide | Cosmic Order OSRS">
+    <meta property="og:description" content="Official Cosmic Order clan rank hierarchy and Friends Chat mapping.">
+    <meta property="og:image" content="https://cosmicorderosrs.github.io/images/Logo.png">
+
+    <!-- Favicon Links -->
+    <link rel="icon" type="image/png" href="images/Logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/Logo.png">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .ranks-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        .hierarchy-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--gold-glow);
+            border-radius: 12px;
+            padding: 26px;
+        }
+
+        .hierarchy-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .hierarchy-head img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .hierarchy-head h2 {
+            color: var(--gold-glow);
+            font-size: 1.55rem;
+            margin: 0;
+        }
+
+        .hierarchy-sub {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .rank-divider {
+            border: 0;
+            border-top: 1px dashed rgba(245, 196, 83, 0.4);
+            margin: 0 0 18px;
+        }
+
+        .rank-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 10px 22px;
+        }
+
+        .rank-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(8, 5, 17, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.94rem;
+        }
+
+        .rank-icon {
+            flex: 0 0 auto;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+        }
+
+        .rank-icon-img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        .rank-name {
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .rank-perm {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.88rem;
+        }
+
+        .fc-group-title {
+            color: var(--gold-glow);
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .fc-note {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border-left: 3px solid var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 0 8px 8px 0;
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.92rem;
+        }
+
+        .fc-note strong {
+            color: var(--gold-glow);
+            font-style: normal;
+        }
+
+        .mod-pill {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-light);
+            font-style: normal;
+            font-size: 0.84rem;
+        }
+
+        .fc-updated {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-group">
+                <img src="images/Logo.png" alt="Cosmic Order Logo">
+                <span class="logo-title">Cosmic Order</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="split-calculator.html">Split Calculator</a></li>
+                <li><a href="ranks.html" class="active">Ranks</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1 class="page-title">Ranks &amp; <span>Join Guide</span></h1>
+        <div class="tagline">✦ Official Clan &amp; Friends Chat Hierarchy ✦</div>
+    </div>
+
+    <div class="container">
+        <div class="ranks-stack">
+            <section class="hierarchy-card" aria-labelledby="clan-hierarchy-heading">
+                <div class="hierarchy-head">
+                    <img src="images/Logo.png" alt="Cosmic Order Emblem">
+                    <h2 id="clan-hierarchy-heading">Cosmic Order — Clan Rank Hierarchy</h2>
+                </div>
+                <p class="hierarchy-sub">Below is the official hierarchy of all in-game clan ranks, listed in order from highest to lowest rank.</p>
+                <hr class="rank-divider">
+                <ul class="rank-list" id="clan-rank-list"></ul>
+            </section>
+
+            <section class="hierarchy-card" aria-labelledby="fc-hierarchy-heading">
+                <div class="hierarchy-head">
+                    <span class="rank-icon" style="font-size: 1.7rem; width: auto; height: auto;" aria-hidden="true">👑</span>
+                    <h2 id="fc-hierarchy-heading">Friends Chat Mapping/Hierarchy</h2>
+                </div>
+                <p class="hierarchy-sub">To help members understand how in-game clan roles correspond to our Friends Chat (FC) icons, refer to the breakdown below!</p>
+                <hr class="rank-divider">
+
+                <h3 class="fc-group-title">🛡️ Clan Ranks Breakdown</h3>
+                <ul class="rank-list" id="fc-rank-list"></ul>
+
+                <div class="fc-note">
+                    <strong>⚠️ Note:</strong> If FC capacity becomes restricted, active FC rank permissions will be limited to Moderation Staff (<span class="mod-pill">Mod+</span>) or on a first-come, first-served basis.
+                </div>
+                <p class="fc-updated" id="fc-updated-date">Updated on 12-19-2026 | This can change at any time.</p>
+            </section>
+        </div>
+
+        <section class="join-steps">
+            <h2>🚀 How to Join Cosmic Order</h2>
+            <ol>
+                <li><strong>Join Discord:</strong> Open <a href="https://discord.gg/3sa2c7xxwy" target="_blank" rel="noopener noreferrer" style="color: var(--gold-glow);">our Discord server</a> and read the rules channel.</li>
+                <li><strong>Verify Your RSN:</strong> Submit your RuneScape name so staff can sync you with our Wise Old Man group.</li>
+                <li><strong>Hop to Home World:</strong> Hang out on <strong>World 362</strong> and join Friends Chat <strong>CosmicOrder</strong> for an invite.</li>
+                <li><strong>Stay Active:</strong> Join voice calls, enter SOTW/BOTW competitions, and request rank-ups in the designated ticket/channel.</li>
+            </ol>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; Cosmic Order OSRS Clan. Old School RuneScape is a registered trademark of Jagex Ltd.</p>
+    </footer>
+
+    <script>
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function loadRanks() {
+            try {
+                const res = await fetch('data/ranks.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+
+                const renderList = (elId, items) => {
+                    const list = document.getElementById(elId);
+                    if (!list || !Array.isArray(items)) return;
+
+                    list.innerHTML = items.map((r) => `
+                        <li>
+                            <span class="rank-icon">
+                                <img src="${escapeHtml(r.icon)}" alt="" class="rank-icon-img" width="20" height="20" loading="lazy" decoding="async">
+                            </span>
+                            <span>
+                                <span class="rank-name">${escapeHtml(r.name)}</span>
+                                ${r.perm ? `<span class="rank-perm">— ${escapeHtml(r.perm)}</span>` : ''}
+                            </span>
+                        </li>
+                    `).join('');
+                };
+
+                renderList('clan-rank-list', data.clan_ranks);
+                renderList('fc-rank-list', data.fc_ranks);
+
+                const updatedEl = document.getElementById('fc-updated-date');
+                if (updatedEl && data.fc_updated) {
+                    updatedEl.textContent = `Updated on ${data.fc_updated} | This can change at any time.`;
+                }
+            } catch (err) {
+                console.error('Failed to load ranks.json:', err);
+            }
+        }
+
+        loadRanks();
+    </script>
+
+</body>
+</html>

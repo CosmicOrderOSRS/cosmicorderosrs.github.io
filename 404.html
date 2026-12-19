@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Lost in the Abyss | Cosmic Order OSRS</title>
+
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="404 — Lost in the Abyss | Cosmic Order OSRS">
+    <meta name="description" content="Page not found. Return to the Cosmic Order OSRS clan hub, ranks, leaderboard, or Discord.">
+    <meta name="robots" content="noindex, follow">
+
+    <!-- Open Graph / Discord Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cosmicorderosrs.github.io/404.html">
+    <meta property="og:title" content="404 — Lost in the Abyss | Cosmic Order OSRS">
+    <meta property="og:description" content="That teleport failed. Head back to Cosmic Order on World 362.">
+    <meta property="og:image" content="https://cosmicorderosrs.github.io/images/Logo.png">
+
+    <!-- Favicon Links -->
+    <link rel="icon" type="image/png" href="images/Logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/Logo.png">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-group">
+                <img src="images/Logo.png" alt="Cosmic Order Logo">
+                <span class="logo-title">Cosmic Order</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="split-calculator.html">Split Calculator</a></li>
+                <li><a href="ranks.html">Ranks</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1 class="page-title">Teleport <span>Failed</span></h1>
+        <div class="tagline">✦ World 362 • FC CosmicOrder ✦</div>
+    </div>
+
+    <main class="container error-wrap">
+        <section class="error-card" aria-labelledby="error-heading">
+            <img src="images/Logo.png" alt="Cosmic Order Emblem" class="error-emblem">
+            <div class="error-code" aria-hidden="true">404</div>
+            <h2 id="error-heading" class="error-title">This page drifted out of orbit.</h2>
+            <p class="error-copy">
+                The link you followed doesn't exist or was moved. Use one of the routes below to get back to the clan hub.
+            </p>
+            <div class="error-path" id="missing-path">Checking path...</div>
+
+            <div class="error-actions">
+                <a href="index.html" class="error-btn error-btn-primary">Return Home</a>
+                <a href="ranks.html" class="error-btn error-btn-secondary">Clan Ranks</a>
+                <a href="leaderboard.html" class="error-btn error-btn-secondary">Leaderboard</a>
+                <a href="https://discord.gg/3sa2c7xxwy" target="_blank" rel="noopener noreferrer" class="error-btn error-btn-secondary">Join Discord</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Cosmic Order OSRS Clan. Old School RuneScape is a registered trademark of Jagex Ltd.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const el = document.getElementById('missing-path');
+            if (!el) return;
+            const loc = window.location.pathname + window.location.search;
+            el.textContent = loc || '/';
+        })();
+    </script>
+
+</body>
+</html>

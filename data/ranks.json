@@ -1,0 +1,42 @@
+{
+  "fc_updated": "2026-12-19",
+  "clan_ranks": [
+    { "name": "Owner", "icon": "images/ranks/FriendsChat/27Owner.png", "perm": "" },
+    { "name": "Deputy Owner", "icon": "images/ranks/FriendsChat/26Deputy_Owner.png", "perm": "" },
+    { "name": "Leader", "icon": "images/ranks/FriendsChat/25Leader.png", "perm": "Assign Member Ranks • Expel User from Clan" },
+    { "name": "Guardian", "icon": "images/ranks/FriendsChat/24Guardian.png", "perm": "" },
+    { "name": "Vanguard", "icon": "images/ranks/FriendsChat/23Vanguard.png", "perm": "" },
+    { "name": "Protector", "icon": "images/ranks/FriendsChat/22Protector.png", "perm": "" },
+    { "name": "TzKal", "icon": "images/ranks/FriendsChat/21TzKa.png", "perm": "" },
+    { "name": "TzTok", "icon": "images/ranks/FriendsChat/20TzTok.png", "perm": "" },
+    { "name": "Destroyer", "icon": "images/ranks/FriendsChat/19Destroyer.png", "perm": "" },
+    { "name": "Moderator", "icon": "images/ranks/FriendsChat/18Moderator.png", "perm": "Temp Kick from Clan" },
+    { "name": "Coordinator", "icon": "images/ranks/FriendsChat/17Coordinator.png", "perm": "Invite to Clan • Organize Events" },
+    { "name": "Administrator", "icon": "images/ranks/FriendsChat/16Administrator.png", "perm": "Un-used rank" },
+    { "name": "Legend", "icon": "images/ranks/FriendsChat/15Legend.png", "perm": "" },
+    { "name": "Myth", "icon": "images/ranks/FriendsChat/14Myth.png", "perm": "" },
+    { "name": "Sage", "icon": "images/ranks/FriendsChat/13Sage.png", "perm": "Initiate Clan Wars" },
+    { "name": "Priest", "icon": "images/ranks/FriendsChat/12Priest.png", "perm": "" },
+    { "name": "Zenyte", "icon": "images/ranks/FriendsChat/11Zenyte.png", "perm": "" },
+    { "name": "Onyx", "icon": "images/ranks/FriendsChat/10Onyx.png", "perm": "" },
+    { "name": "Dragonstone", "icon": "images/ranks/FriendsChat/9Dragonstone.png", "perm": "" },
+    { "name": "Diamond", "icon": "images/ranks/FriendsChat/8Diamond.png", "perm": "" },
+    { "name": "Ruby", "icon": "images/ranks/FriendsChat/7Ruby.png", "perm": "" },
+    { "name": "Emerald", "icon": "images/ranks/FriendsChat/6Emerald.png", "perm": "" },
+    { "name": "Sapphire", "icon": "images/ranks/FriendsChat/5Sapphire.png", "perm": "" },
+    { "name": "Red Topaz", "icon": "images/ranks/FriendsChat/4Red_Topaz.png", "perm": "" },
+    { "name": "Jade", "icon": "images/ranks/FriendsChat/3Jade.png", "perm": "" },
+    { "name": "Opal", "icon": "images/ranks/FriendsChat/2Opal.png", "perm": "" },
+    { "name": "Gamer", "icon": "images/ranks/FriendsChat/1Gamer.png", "perm": "" }
+  ],
+  "fc_ranks": [
+    { "name": "FC Owner", "icon": "images/ranks/ClanChat/FC_Owner.png", "perm": "Owner (Only account able to host/login for main FC control)" },
+    { "name": "General", "icon": "images/ranks/ClanChat/FC_General.png", "perm": "Owner • Deputy Owner" },
+    { "name": "Captain", "icon": "images/ranks/ClanChat/FC_Captain.png", "perm": "Moderator • Leader" },
+    { "name": "Lieutenant", "icon": "images/ranks/ClanChat/FC_Lieutenant.png", "perm": "Priest • Coordinator" },
+    { "name": "Sergeant", "icon": "images/ranks/ClanChat/FC_Sergeant.png", "perm": "Dragonstone • Zenyte" },
+    { "name": "Corporal", "icon": "images/ranks/ClanChat/FC_Corporal.png", "perm": "Emerald • Diamond" },
+    { "name": "Recruit", "icon": "images/ranks/ClanChat/FC_Recruit.png", "perm": "Jade • Sapphire" },
+    { "name": "Friend", "icon": "images/ranks/ClanChat/FC_Friend.png", "perm": "Opal" }
+  ]
+}
