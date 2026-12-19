@@ -75,6 +75,8 @@
 
         .rank-list {
             list-style: none;
+            padding: 0;
+            margin: 0;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 10px 22px;
@@ -192,36 +194,7 @@
                 </div>
                 <p class="hierarchy-sub">Below is the official hierarchy of all in-game clan ranks, listed in order from highest to lowest rank.</p>
                 <hr class="rank-divider">
-
-                <ul class="rank-list">
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/27Owner.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Owner</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/26Deputy_Owner.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Deputy Owner</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/25Leader.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Leader</span> <span class="rank-perm">— Assign Member Ranks • Expel User from Clan</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/24Guardian.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Guardian</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/23Vanguard.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Vanguard</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/22Protector.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Protector</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/21TzKa.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">TzKal</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/20TzTok.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">TzTok</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/19Destroyer.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Destroyer</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/18Moderator.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Moderator</span> <span class="rank-perm">— Temp Kick from Clan</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/17Coordinator.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Coordinator</span> <span class="rank-perm">— Invite to Clan • Organize Events</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/16Administrator.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Administrator</span> <span class="rank-perm">— Un-used rank</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/15Legend.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Legend</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/14Myth.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Myth</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/13Sage.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Sage</span> <span class="rank-perm">— Initiate Clan Wars</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/12Priest.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Priest</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/11Zenyte.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Zenyte</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/10Onyx.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Onyx</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/9Dragonstone.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Dragonstone</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/8Diamond.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Diamond</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/7Ruby.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Ruby</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/6Emerald.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Emerald</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/5Sapphire.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Sapphire</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/4Red_Topaz.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Red Topaz</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/3Jade.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Jade</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/2Opal.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Opal</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/ClanChat/1Gamer.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Gamer</span></span></li>
-                </ul>
+                <ul class="rank-list" id="clan-rank-list"></ul>
             </section>
 
             <section class="hierarchy-card" aria-labelledby="fc-hierarchy-heading">
@@ -233,31 +206,22 @@
                 <hr class="rank-divider">
 
                 <h3 class="fc-group-title">🛡️ Clan Ranks Breakdown</h3>
-                <ul class="rank-list">
-                    <li><span class="rank-icon"><img src="images/ranks/FriendsChat/FC_Owner.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">FC Owner</span> <span class="rank-perm">— Owner (Only account able to host/login for main FC control)</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/FriendsChat/FC_General.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">General</span> <span class="rank-perm">— Owner • Deputy Owner</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/FriendsChat/FC_Captain.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Captain</span> <span class="rank-perm">— Moderator • Leader</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/FriendsChat/FC_Lieutenant.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Lieutenant</span> <span class="rank-perm">— Priest • Coordinator</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/FriendsChat/FC_Sergeant.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Sergeant</span> <span class="rank-perm">— Dragonstone • Zenyte</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/FriendsChat/FC_Corporal.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Corporal</span> <span class="rank-perm">— Emerald • Diamond</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/FriendsChat/FC_Recruit.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Recruit</span> <span class="rank-perm">— Jade • Sapphire</span></span></li>
-                    <li><span class="rank-icon"><img src="images/ranks/FriendsChat/FC_Friend.png" alt="" class="rank-icon-img"></span><span><span class="rank-name">Friend</span> <span class="rank-perm">— Opal</span></span></li>
-                </ul>
+                <ul class="rank-list" id="fc-rank-list"></ul>
 
                 <div class="fc-note">
                     <strong>⚠️ Note:</strong> If FC capacity becomes restricted, active FC rank permissions will be limited to Moderation Staff (<span class="mod-pill">Mod+</span>) or on a first-come, first-served basis.
                 </div>
-                <p class="fc-updated">Updated on 12-19-2026 | This can change at any time.</p>
+                <p class="fc-updated" id="fc-updated-date">Updated on 12-19-2026 | This can change at any time.</p>
             </section>
         </div>
 
         <section class="join-steps">
             <h2>🚀 How to Join Cosmic Order</h2>
             <ol>
-                <li><strong>Join Discord:</strong> Open <a href="https://discord.gg/3sa2c7xxwy" target="_blank" style="color: var(--gold-glow);">our Discord server</a> and read the rules channel.</li>
+                <li><strong>Join Discord:</strong> Open <a href="https://discord.gg/3sa2c7xxwy" target="_blank" rel="noopener noreferrer" style="color: var(--gold-glow);">our Discord server</a> and read the rules channel.</li>
                 <li><strong>Verify Your RSN:</strong> Submit your RuneScape name so staff can sync you with our Wise Old Man group.</li>
                 <li><strong>Hop to Home World:</strong> Hang out on <strong>World 362</strong> and join Friends Chat <strong>CosmicOrder</strong> for an invite.</li>
-                <li><strong>Stay Active:</strong> Join voice calls, enter SOTW/BOTW competitions.</li>
+                <li><strong>Stay Active:</strong> Join voice calls, enter SOTW/BOTW competitions, and request rank-ups in the designated ticket/channel.</li>
             </ol>
         </section>
     </div>
@@ -266,41 +230,53 @@
         <p>&copy; Cosmic Order OSRS Clan. Old School RuneScape is a registered trademark of Jagex Ltd.</p>
     </footer>
 
+    <script>
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function loadRanks() {
+            try {
+                const res = await fetch('data/ranks.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+
+                const renderList = (elId, items) => {
+                    const list = document.getElementById(elId);
+                    if (!list || !Array.isArray(items)) return;
+
+                    list.innerHTML = items.map((r) => `
+                        <li>
+                            <span class="rank-icon">
+                                <img src="${escapeHtml(r.icon)}" alt="" class="rank-icon-img" width="20" height="20" loading="lazy" decoding="async">
+                            </span>
+                            <span>
+                                <span class="rank-name">${escapeHtml(r.name)}</span>
+                                ${r.perm ? `<span class="rank-perm">— ${escapeHtml(r.perm)}</span>` : ''}
+                            </span>
+                        </li>
+                    `).join('');
+                };
+
+                renderList('clan-rank-list', data.clan_ranks);
+                renderList('fc-rank-list', data.fc_ranks);
+
+                const updatedEl = document.getElementById('fc-updated-date');
+                if (updatedEl && data.fc_updated) {
+                    updatedEl.textContent = `Updated on ${data.fc_updated} | This can change at any time.`;
+                }
+            } catch (err) {
+                console.error('Failed to load ranks.json:', err);
+            }
+        }
+
+        loadRanks();
+    </script>
+
 </body>
 </html>
-
-<script>
-async function loadRanks() {
-    try {
-        const res = await fetch('data/ranks.json', { cache: 'no-cache' });
-        const data = await res.json();
-
-        const renderList = (elId, items) => {
-            const list = document.getElementById(elId);
-            if (!list) return;
-            list.innerHTML = items.map(r => `
-                <li>
-                    <span class="rank-icon">
-                        <img src="${r.icon}" alt="" class="rank-icon-img" loading="lazy" decoding="async">
-                    </span>
-                    <span>
-                        <span class="rank-name">${r.name}</span>
-                        ${r.perm ? `<span class="rank-perm">— ${r.perm}</span>` : ''}
-                    </span>
-                </li>
-            `).join('');
-        };
-
-        renderList('clan-rank-list', data.clan_ranks);
-        renderList('fc-rank-list', data.fc_ranks);
-
-        const updatedEl = document.getElementById('fc-updated-date');
-        if (updatedEl && data.fc_updated) {
-            updatedEl.textContent = `Updated on ${data.fc_updated} | This can change at any time.`;
-        }
-    } catch (err) {
-        console.error('Failed to load ranks.json:', err);
-    }
-}
-
-loadRanks(); </script>
