@@ -31,7 +31,8 @@
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="leaderboard.html">Leaderboards</a></li>
                 <li><a href="split-calculator.html" class="active">Split Calculator</a></li>
-                <!--li><a href="https://discord.gg/3sa2c7xxwy" target="_blank">Discord</a></li-->
+                <li><a href="ranks.html">Ranks</a></li>
+                <!--li><a href="https://discord.gg/3sa2c7xxwy" target="_blank" rel="noopener noreferrer">Discord</a></li-->
             </ul>
         </div>
     </header>
@@ -214,6 +215,10 @@
             return Math.min(100, Math.max(0, raw));
         }
 
+        function escapeAttr(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        }
+
         function renderParticipantRows(rowsData) {
             const container = document.getElementById('participant-rows');
             container.innerHTML = '';
@@ -221,13 +226,15 @@
             rowsData.forEach((p, idx) => {
                 const row = document.createElement('div');
                 row.className = 'participant-row';
+                row.dataset.weight = String(p.weightOrPct ?? '1');
+                row.dataset.pct = String(p.pct ?? '0');
 
                 const valuePlaceholder = splitMode === 'percent' ? '% Share (e.g. 40)' : 'Shares (e.g. 1.5)';
-                const valueVal = splitMode === 'percent' ? (p.pct ?? '25') : (p.weightOrPct ?? '1');
+                const valueVal = splitMode === 'percent' ? (p.pct ?? '0') : (p.weightOrPct ?? '1');
 
                 row.innerHTML = `
                     <input type="text" class="p-name" value="${escapeAttr(p.name || `Player ${idx + 1}`)}" placeholder="Player name" oninput="calculateSplit()">
-                    <input type="number" step="any" class="p-alloc" value="${escapeAttr(valueVal)}" placeholder="${valuePlaceholder}" oninput="calculateSplit()">
+                    <input type="number" step="any" class="p-alloc" value="${escapeAttr(valueVal)}" placeholder="${valuePlaceholder}" oninput="syncRowAlloc(this); calculateSplit()">
                     <input type="text" class="p-adj" value="${escapeAttr(p.adj || '0')}" placeholder="Adj GP (e.g. -2m)" oninput="calculateSplit()">
                     <button type="button" class="remove-row-btn" onclick="removeParticipantRow(this)" aria-label="Remove player">✕</button>
                 `;
@@ -235,8 +242,14 @@
             });
         }
 
-        function escapeAttr(str) {
-            return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        function syncRowAlloc(inputEl) {
+            const row = inputEl.closest('.participant-row');
+            if (!row) return;
+            if (splitMode === 'percent') {
+                row.dataset.pct = inputEl.value;
+            } else if (splitMode === 'shares') {
+                row.dataset.weight = inputEl.value;
+            }
         }
 
         function snapshotParticipants() {
@@ -247,8 +260,8 @@
                 const adj = row.querySelector('.p-adj').value;
                 return {
                     name,
-                    weightOrPct: splitMode === 'shares' ? alloc : '1',
-                    pct: splitMode === 'percent' ? alloc : '0',
+                    weightOrPct: splitMode === 'shares' ? alloc : (row.dataset.weight ?? '1'),
+                    pct: splitMode === 'percent' ? alloc : (row.dataset.pct ?? '0'),
                     adj
                 };
             });
@@ -363,7 +376,6 @@
             const breakdownList = document.getElementById('custom-breakdown-list');
 
             let payouts = [];
-            let summaryLines = [];
 
             if (splitMode === 'shares') {
                 const totalShares = playersData.reduce((acc, p) => acc + p.alloc, 0);
@@ -406,7 +418,7 @@
                 </div>
             `).join('');
 
-            summaryLines = payouts.map(item =>
+            const summaryLines = payouts.map(item =>
                 `  - ${item.name} [${item.detail}]: **${item.amount.toLocaleString()} GP (${formatShortGP(item.amount)})**`
             );
 
@@ -425,13 +437,21 @@
         }
 
         function copySplitSummary() {
-            navigator.clipboard.writeText(latestSummary).then(() => {
-                const btn = document.getElementById('copy-btn');
-                btn.textContent = '✅ Copied Split Breakdown!';
+            const btn = document.getElementById('copy-btn');
+            const showFeedback = (label) => {
+                btn.textContent = label;
                 setTimeout(() => {
                     btn.textContent = '📋 Copy Split Breakdown for Discord / CC';
                 }, 2500);
-            });
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(latestSummary)
+                    .then(() => showFeedback('✅ Copied Split Breakdown!'))
+                    .catch(() => showFeedback('⚠️ Clipboard blocked — copy manually'));
+            } else {
+                showFeedback('⚠️ Clipboard unavailable');
+            }
         }
 
         calculateSplit();

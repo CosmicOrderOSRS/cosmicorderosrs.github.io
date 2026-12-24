@@ -24,143 +24,6 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
-
-    <style>
-        .ranks-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-            margin-bottom: 32px;
-        }
-
-        .hierarchy-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--card-border);
-            border-left: 4px solid var(--gold-glow);
-            border-radius: 12px;
-            padding: 26px;
-        }
-
-        .hierarchy-head {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-
-        .hierarchy-head img {
-            width: 36px;
-            height: 36px;
-            object-fit: contain;
-        }
-
-        .hierarchy-head h2 {
-            color: var(--gold-glow);
-            font-size: 1.55rem;
-            margin: 0;
-        }
-
-        .hierarchy-sub {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 18px;
-        }
-
-        .rank-divider {
-            border: 0;
-            border-top: 1px dashed rgba(245, 196, 83, 0.4);
-            margin: 0 0 18px;
-        }
-
-        .rank-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 10px 22px;
-        }
-
-        .rank-list li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            background: rgba(8, 5, 17, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            font-size: 0.94rem;
-        }
-
-        .rank-icon {
-            flex: 0 0 auto;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 22px;
-            height: 22px;
-        }
-
-        .rank-icon-img {
-            width: 20px;
-            height: 20px;
-            object-fit: contain;
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
-        }
-
-        .rank-name {
-            font-weight: 700;
-            color: var(--text-light);
-        }
-
-        .rank-perm {
-            color: var(--text-muted);
-            font-style: italic;
-            font-size: 0.88rem;
-        }
-
-        .fc-group-title {
-            color: var(--gold-glow);
-            font-size: 1.15rem;
-            margin-bottom: 12px;
-        }
-
-        .fc-note {
-            margin-top: 20px;
-            padding: 14px 16px;
-            border-left: 3px solid var(--text-muted);
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 0 8px 8px 0;
-            color: var(--text-muted);
-            font-style: italic;
-            font-size: 0.92rem;
-        }
-
-        .fc-note strong {
-            color: var(--gold-glow);
-            font-style: normal;
-        }
-
-        .mod-pill {
-            display: inline-block;
-            padding: 1px 7px;
-            border-radius: 5px;
-            background: rgba(255, 255, 255, 0.12);
-            color: var(--text-light);
-            font-style: normal;
-            font-size: 0.84rem;
-        }
-
-        .fc-updated {
-            margin-top: 14px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-    </style>
 </head>
 <body>
 
@@ -194,7 +57,9 @@
                 </div>
                 <p class="hierarchy-sub">Below is the official hierarchy of all in-game clan ranks, listed in order from highest to lowest rank.</p>
                 <hr class="rank-divider">
-                <ul class="rank-list" id="clan-rank-list"></ul>
+                <ul class="rank-list" id="clan-rank-list">
+                    <li style="color: var(--text-muted);">Loading clan ranks...</li>
+                </ul>
             </section>
 
             <section class="hierarchy-card" aria-labelledby="fc-hierarchy-heading">
@@ -206,7 +71,9 @@
                 <hr class="rank-divider">
 
                 <h3 class="fc-group-title">🛡️ Clan Ranks Breakdown</h3>
-                <ul class="rank-list" id="fc-rank-list"></ul>
+                <ul class="rank-list" id="fc-rank-list">
+                    <li style="color: var(--text-muted);">Loading Friends Chat ranks...</li>
+                </ul>
 
                 <div class="fc-note">
                     <strong>⚠️ Note:</strong> If FC capacity becomes restricted, active FC rank permissions will be limited to Moderation Staff (<span class="mod-pill">Mod+</span>) or on a first-come, first-served basis.
@@ -238,6 +105,12 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function renderRankError(elId, message) {
+            const list = document.getElementById(elId);
+            if (!list) return;
+            list.innerHTML = `<li style="color: var(--text-muted);">${escapeHtml(message)}</li>`;
         }
 
         async function loadRanks() {
@@ -272,6 +145,8 @@
                 }
             } catch (err) {
                 console.error('Failed to load ranks.json:', err);
+                renderRankError('clan-rank-list', 'Unable to load clan ranks right now.');
+                renderRankError('fc-rank-list', 'Unable to load Friends Chat ranks right now.');
             }
         }
 
