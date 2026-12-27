@@ -781,6 +781,68 @@ footer {
     color: var(--gold-glow, #ffd700);
     text-decoration: underline;
 }
+.lb-category-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 18px;
+    max-width: 850px;
+}
+
+.lb-chip {
+    background: rgba(20, 24, 42, 0.9);
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lb-chip:hover,
+.lb-chip.active {
+    color: var(--bg-dark);
+    background: var(--gold-glow);
+    border-color: var(--gold-glow);
+}
+
+.lb-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lb-sync-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: -4px 0 14px;
+}
+
+.lb-refresh-btn {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lb-refresh-btn:hover {
+    border-color: var(--gold-glow);
+    color: var(--gold-glow);
+}
 /* End of Leaderboard Styles */
 
 /** Split Calculator Styles **/
@@ -1431,3 +1493,4 @@ footer {
     font-weight: 600;
 }
 /* Ranks Section End */
+

@@ -53,6 +53,17 @@
         <!-- Search Filter Input -->
         <input type="text" id="boss-search" class="boss-search-input" placeholder="🔍 Search bosses (e.g. Raids, Nex, Zulrah, Corp)..." oninput="filterBossButtons()">
 
+        <!-- Category Filter Chips -->
+        <div class="lb-category-chips" id="lb-category-chips" role="tablist" aria-label="Boss categories">
+            <button type="button" class="lb-chip active" data-category="all">All</button>
+            <button type="button" class="lb-chip" data-category="raids">Raids</button>
+            <button type="button" class="lb-chip" data-category="dt2">DT2</button>
+            <button type="button" class="lb-chip" data-category="wilderness">Wilderness</button>
+            <button type="button" class="lb-chip" data-category="gwd">GWD</button>
+            <button type="button" class="lb-chip" data-category="minigames">Skilling / Minigames</button>
+            <button type="button" class="lb-chip" data-category="other">Other</button>
+        </div>
+
         <!-- Boss / Raid Filter Buttons Grid -->
         <div class="boss-selector-grid" id="boss-buttons"></div>
 
@@ -62,11 +73,18 @@
                 <div class="lb-header-title">
                     <img id="active-boss-icon" src="https://wiseoldman.net/img/metrics/tombs_of_amascut.png" alt="Boss Icon">
                     <div>
-                        <h2 id="active-boss-name" style="margin: 0;">Tombs of Amascut</h2>
+                        <h2 id="active-boss-name" style="margin: 0;">Tombs of Amascut (Normal)</h2>
                         <span style="font-size: 0.82rem; color: var(--text-muted);">Top 25 Clan Members by Kill Count</span>
                     </div>
                 </div>
-                <a href="https://wiseoldman.net/groups/14168/hiscores" target="_blank" rel="noopener noreferrer" class="btn-wom">Full Hiscores ➔</a>
+                <div class="lb-header-actions">
+                    <a href="https://wiseoldman.net/groups/14168/hiscores" target="_blank" rel="noopener noreferrer" class="btn-wom">Full Hiscores ➔</a>
+                </div>
+            </div>
+
+            <div class="lb-sync-row">
+                <span id="lb-sync-status">Checking Wise Old Man data...</span>
+                <button type="button" class="lb-refresh-btn" id="lb-refresh-btn">↻ Force Refresh</button>
             </div>
 
             <div id="lb-content">
@@ -79,223 +97,7 @@
         <p>&copy; Cosmic Order OSRS Clan. Old School RuneScape is a registered trademark of Jagex Ltd.</p>
     </footer>
 
-    <script>
-        const WOM_GROUP_ID = 14168;
-        const CACHE_TTL = 5 * 60 * 1000;
+<script src="data/js/leaderboard.js" defer></script>
 
-        const BOSS_LIST = [
-            { metric: 'abyssal_sire', label: 'Abyssal Sire' },
-            { metric: 'alchemical_hydra', label: 'Alchemical Hydra' },
-            { metric: 'amoxliatl', label: 'Amoxliatl' },
-            { metric: 'araxxor', label: 'Araxxor' },
-            { metric: 'artio', label: 'Artio' },
-            { metric: 'barrows_chests', label: 'Barrows Chests' },
-            { metric: 'bryophyta', label: 'Bryophyta' },
-            { metric: 'callisto', label: 'Callisto' },
-            { metric: 'calvarion', label: "Calvar'ion" },
-            { metric: 'cerberus', label: 'Cerberus' },
-            { metric: 'chambers_of_xeric', label: 'CoX (Standard)' },
-            { metric: 'chambers_of_xeric_challenge_mode', label: 'CoX (Challenge Mode)' },
-            { metric: 'chaos_elemental', label: 'Chaos Elemental' },
-            { metric: 'chaos_fanatic', label: 'Chaos Fanatic' },
-            { metric: 'commander_zilyana', label: 'Commander Zilyana (Saradomin)' },
-            { metric: 'corporeal_beast', label: 'Corporeal Beast' },
-            { metric: 'crazy_archaeologist', label: 'Crazy Archaeologist' },
-            { metric: 'dagannoth_prime', label: 'Dagannoth Prime' },
-            { metric: 'dagannoth_rex', label: 'Dagannoth Rex' },
-            { metric: 'dagannoth_supreme', label: 'Dagannoth Supreme' },
-            { metric: 'deranged_archaeologist', label: 'Deranged Archaeologist' },
-            { metric: 'duke_sucellus', label: 'Duke Sucellus' },
-            { metric: 'general_graardor', label: 'General Graardor (Bandos)' },
-            { metric: 'giant_mole', label: 'Giant Mole' },
-            { metric: 'grotesque_guardians', label: 'Grotesque Guardians' },
-            { metric: 'hespori', label: 'Hespori' },
-            { metric: 'kalphite_queen', label: 'Kalphite Queen' },
-            { metric: 'king_black_dragon', label: 'King Black Dragon' },
-            { metric: 'kraken', label: 'Kraken' },
-            { metric: 'kreearra', label: "Kree'arra (Armadyl)" },
-            { metric: 'kril_tsutsaroth', label: "K'ril Tsutsaroth (Zamorak)" },
-            { metric: 'lunar_chests', label: 'Lunar Chests' },
-            { metric: 'mimic', label: 'The Mimic' },
-            { metric: 'nex', label: 'Nex' },
-            { metric: 'nightmare', label: 'The Nightmare' },
-            { metric: 'phosanis_nightmare', label: "Phosani's Nightmare" },
-            { metric: 'obor', label: 'Obor' },
-            { metric: 'phantom_muspah', label: 'Phantom Muspah' },
-            { metric: 'sarachnis', label: 'Sarachnis' },
-            { metric: 'scorpia', label: 'Scorpia' },
-            { metric: 'scurrius', label: 'Scurrius' },
-            { metric: 'skotizo', label: 'Skotizo' },
-            { metric: 'sol_heredit', label: 'Sol Heredit' },
-            { metric: 'spindel', label: 'Spindel' },
-            { metric: 'tempoross', label: 'Tempoross' },
-            { metric: 'the_gauntlet', label: 'The Gauntlet' },
-            { metric: 'the_corrupted_gauntlet', label: 'The Corrupted Gauntlet' },
-            { metric: 'the_hueycoatl', label: 'The Hueycoatl' },
-            { metric: 'theatre_of_blood', label: 'Theatre of Blood (Standard)' },
-            { metric: 'theatre_of_blood_hard_mode', label: 'Theatre of Blood (Hard Mode)' },
-            { metric: 'thermonuclear_smoke_devil', label: 'Thermonuclear Smoke Devil' },
-            { metric: 'tombs_of_amascut', label: 'Tombs of Amascut (Normal)' },
-            { metric: 'tombs_of_amascut_expert', label: 'Tombs of Amascut (Expert)' },
-            { metric: 'tzhaar_ket_rak', label: "TzHaar-Ket-Rak's Challenges" },
-            { metric: 'tztok_jad', label: 'TzTok-Jad (Fight Caves)' },
-            { metric: 'tzkal_zuk', label: 'TzKal-Zuk (Inferno)' },
-            { metric: 'vardorvis', label: 'Vardorvis' },
-            { metric: 'venenatis', label: 'Venenatis' },
-            { metric: 'vetion', label: "Vet'ion" },
-            { metric: 'vorkath', label: 'Vorkath' },
-            { metric: 'wintertodt', label: 'Wintertodt' },
-            { metric: 'zalcano', label: 'Zalcano' },
-            { metric: 'zulrah', label: 'Zulrah' }
-        ];
-
-        let currentMetric = BOSS_LIST.find(b => b.metric === 'tombs_of_amascut') ? 'tombs_of_amascut' : BOSS_LIST[0].metric;
-
-        function escapeHtml(value) {
-            return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function safeParseJson(raw) {
-            try {
-                return JSON.parse(raw);
-            } catch {
-                return null;
-            }
-        }
-
-        function renderBossButtons(filter = '') {
-            const container = document.getElementById('boss-buttons');
-            const query = filter.toLowerCase().trim();
-            const filtered = BOSS_LIST.filter(boss => boss.label.toLowerCase().includes(query));
-
-            if (!filtered.length) {
-                container.innerHTML = `<p style="color: var(--text-muted); text-align: center; width: 100%; padding: 15px;">No bosses found matching "${escapeHtml(filter)}"</p>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map(boss => `
-                <button type="button"
-                        class="boss-btn ${boss.metric === currentMetric ? 'active' : ''}"
-                        data-metric="${escapeHtml(boss.metric)}"
-                        data-label="${escapeHtml(boss.label)}">
-                    <img src="https://wiseoldman.net/img/metrics/${encodeURIComponent(boss.metric)}.png" alt="${escapeHtml(boss.label)}" onerror="this.style.display='none'">
-                    <span>${escapeHtml(boss.label)}</span>
-                </button>
-            `).join('');
-        }
-
-        function filterBossButtons() {
-            const query = document.getElementById('boss-search').value;
-            renderBossButtons(query);
-        }
-
-        function renderLeaderboardTable(entries) {
-            const content = document.getElementById('lb-content');
-            if (!Array.isArray(entries)) {
-                content.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 20px;">Unable to display hiscores right now.</p>`;
-                return;
-            }
-
-            const validEntries = entries.filter(e => e.data && e.data.kills > 0).slice(0, 25);
-
-            if (!validEntries.length) {
-                content.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 20px;">No ranked kill counts recorded for this boss yet.</p>`;
-                return;
-            }
-
-            content.innerHTML = `
-                <table class="lb-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 70px;">Rank</th>
-                            <th>Player</th>
-                            <th>Account Type</th>
-                            <th style="text-align: right;">Kill Count</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${validEntries.map((entry, idx) => {
-                            const rank = idx + 1;
-                            const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
-                            const medal = rank === 1 ? '🥇 ' : rank === 2 ? '🥈 ' : rank === 3 ? '🥉 ' : `#${rank}`;
-                            const playerName = String(entry.player?.displayName ?? 'Unknown');
-                            const acctType = escapeHtml(entry.player?.type ? String(entry.player.type).toUpperCase() : 'REGULAR');
-
-                            return `
-                                <tr>
-                                    <td class="${rankClass}">${medal}</td>
-                                    <td>
-                                        <a href="https://wiseoldman.net/players/${encodeURIComponent(playerName)}" target="_blank" rel="noopener noreferrer" class="player-link">
-                                            ${escapeHtml(playerName)}
-                                        </a>
-                                    </td>
-                                    <td style="font-size: 0.8rem; color: var(--text-muted);">${acctType}</td>
-                                    <td class="kc-val">${Number(entry.data.kills).toLocaleString()} KC</td>
-                                </tr>
-                            `;
-                        }).join('')}
-                    </tbody>
-                </table>
-            `;
-        }
-
-        async function loadBossLeaderboard(metric) {
-            const content = document.getElementById('lb-content');
-            const cacheKey = `wom_lb_top25_${metric}`;
-            const cacheTimeKey = `wom_lb_top25_time_${metric}`;
-            const now = Date.now();
-
-            const cached = localStorage.getItem(cacheKey);
-            const cachedTime = Number(localStorage.getItem(cacheTimeKey));
-            const parsedCache = cached ? safeParseJson(cached) : null;
-
-            if (parsedCache && cachedTime && (now - cachedTime < CACHE_TTL)) {
-                renderLeaderboardTable(parsedCache);
-                return;
-            }
-
-            content.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 20px;">Fetching hiscores from Wise Old Man...</p>`;
-
-            try {
-                const res = await fetch(`https://api.wiseoldman.net/v2/groups/${WOM_GROUP_ID}/hiscores?metric=${encodeURIComponent(metric)}&limit=30`);
-                if (!res.ok) throw new Error('Failed to fetch hiscores');
-
-                const data = await res.json();
-                localStorage.setItem(cacheKey, JSON.stringify(data));
-                localStorage.setItem(cacheTimeKey, String(now));
-
-                renderLeaderboardTable(data);
-            } catch (err) {
-                console.error(err);
-                if (parsedCache) {
-                    renderLeaderboardTable(parsedCache);
-                } else {
-                    content.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 20px;">Unable to load hiscores right now. Try again shortly.</p>`;
-                }
-            }
-        }
-
-        function selectBoss(metric, label) {
-            currentMetric = metric;
-            document.getElementById('active-boss-name').textContent = label;
-            document.getElementById('active-boss-icon').src = `https://wiseoldman.net/img/metrics/${encodeURIComponent(metric)}.png`;
-            renderBossButtons(document.getElementById('boss-search').value);
-            loadBossLeaderboard(metric);
-        }
-
-        document.getElementById('boss-buttons').addEventListener('click', (event) => {
-            const btn = event.target.closest('.boss-btn');
-            if (!btn) return;
-            selectBoss(btn.dataset.metric, btn.dataset.label);
-        });
-
-        renderBossButtons();
-        loadBossLeaderboard(currentMetric);
-    </script>
 </body>
 </html>
