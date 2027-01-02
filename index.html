@@ -36,22 +36,7 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo-group">
-                <img src="images/Logo.png" alt="Cosmic Order Logo">
-                <span class="logo-title">Cosmic Order</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="leaderboard.html">Leaderboard</a></li>
-                <li><a href="split-calculator.html">Split Calculator</a></li>
-                <li><a href="ranks.html">Ranks</a></li>
-                <!--li><a href="https://discord.gg/3sa2c7xxwy" target="_blank" rel="noopener noreferrer">Discord</a></li-->
-            </ul>
-        </div>
-    </header>
+    <div id="site-header"></div>
 
     <section class="hero">
         <div class="banner-container">
@@ -60,12 +45,10 @@
         <div class="tagline">✦ The Stars Call! Will You Answer? ✦</div>
         <div class="cta-group">
             <a href="https://discord.gg/3sa2c7xxwy" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Join Our Discord</a>
-            <!--a href="#about" class="btn btn-secondary">Learn More</a-->
         </div>
     </section>
 
     <div class="container" id="about">
-
         <div class="stats-banner">
             <div class="stat-item">
                 <h3>Friends Chat</h3>
@@ -85,7 +68,6 @@
             </div>
         </div>
 
-        <!-- About Clan Section -->
         <section class="about-clan-card">
             <h2>🌌 About Cosmic Order</h2>
             <p>
@@ -125,7 +107,6 @@
             </div>
         </div>
 
-        <!-- Wise Old Man Auto-Updating Section -->
         <section class="wom-section" style="margin-top: 50px;">
             <div class="wom-header">
                 <h2>🏆 Active &amp; Upcoming Competitions</h2>
@@ -137,24 +118,11 @@
                 </div>
             </div>
         </section>
-
-<!--Add this in if you want it to be displayed on clans website-->
-<!-- Custom OSRS Tracker Widget -->
-        <!--section class="wom-section" style="margin-top: 50px;">
-            <div class="wom-header">
-                <h2>📡 Clan Tracker</h2>
-            </div>
-            <div id="osrs-tracker-widget"></div>
-            <script src="https://osrsworldtracker.com/widget.js" data-api="https://osrsworldtracker.com"></script>
-        </section-->
-
     </div>
 
-<script src="data/js/home.js" defer></script>
+    <div id="site-footer"></div>
 
-
-    <footer>
-        <p>&copy; Cosmic Order OSRS Clan. Old School RuneScape is a registered trademark of Jagex Ltd.</p>
-    </footer>
+    <script src="data/js/layout.js" defer></script>
+    <script src="data/js/home.js" defer></script>
 </body>
 </html>
